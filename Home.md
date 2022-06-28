@@ -38,6 +38,7 @@ Can be thought of as the metadata of the mod. Full example:
 ```json
 {
     "gameName":"title" //Name of the game, value should be the localization key!
+    "defaultLanguage":"TR" //Default language, must be one of the filenames inside the locales folder! In this case, its Turkish
 }
 ```
 
@@ -132,6 +133,29 @@ These values can be specified for each file or all of the files in the folder. H
 
 ---
 ### locales Folder
+This folder only consists of json files with the appropriate regional names. For example, _"TR.json"_ represents Turkish and contains only key and values.
+
+Sample _"TR.json"_ file:
+```json
+{
+    "lines":[
+        {
+            "key":"title",
+            "value":"Sunstruck/galungang sunar: OTOMAT"
+        },
+        {
+            "key":"intro_01",
+            "value":"Sınıf başkanlığı için yarışıyorsun"
+        },
+        {
+            "key":"intro_02",
+            "value":"Sınıf arkadaşlarına güzel hediyeler alıp onların aklını çelmen lazım..."
+        },
+        ...//and more
+    ]
+}
+```
+In any other config file, when referring to a string (like in dialogues, prompts, etc.), specified key names should be used!
 
 ---
 ### locations Folder
