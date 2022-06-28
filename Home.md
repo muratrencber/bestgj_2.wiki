@@ -1,0 +1,142 @@
+# Automata: Modding Guide
+## Table of Contents
+1. [Getting Started](#getting-started)
+2. [Directories](#directories)
+    1. [main Folder](#main-folder)
+        1. [properties.json (for main folder)](#propertiesjson-for-main-folder)
+    2. [images Folder](#images-folder)
+        1. [properties.json (for images)](#propertiesjson-for-images)
+    3. [locales Folder](#locales-folder)
+    4. [locations Folder](#locations-folder)
+    5. [sfx Folder](#sfx-folder)
+---
+## Getting Started
+Navigate to the _StreamingAssets_ folder inside the game files.
+
+Each folder inside the _Games_ directory represents a mod. Even the base game is a mod named "Base"!
+
+The mod folders consist of multiple, [pre-set directories](#directories):
+
+- [images](#images-folder)
+- locales
+- locations
+- sfx
+
+Also, the mod needs a _properties.json_ file inside the main folder. If not, the mod is not listed in the main menu!
+
+The filename _properties.json_ is not only used for mod specification, it has different functions in different folders:
+- properties.json (for main folder)
+- properties.json (for images)
+
+---
+## Directories
+### main Folder
+
+---
+#### properties.json (for main folder)
+Can be thought of as the metadata of the mod. Full example:
+```json
+{
+    "gameName":"title" //Name of the game, value should be the localization key!
+}
+```
+
+---
+### images Folder
+All the images used in the mod originate here. Supported file types are _.png_, _.jpeg_, _.jpg_, _.bmp_.
+
+To refer to an image in the config files, its key needs to be used. The key is the file path after the images folder.
+
+**_The keys do not have the file extensions, thus, using the same names with different formats will result in unwanted behavior!_**
+
+Examples:
+
+
+```c#
+//Path:
+"D:\GameFolder\Game_Data\StreamingAssets\Games\myMod\images\testImages\hello.png"
+//Key:
+"testImages/hello"
+
+//Path:
+"D:\GameFolder\Game_Data\StreamingAssets\Games\myMod\images\main.png"
+//Key:
+"main"
+```
+_Note that the forward-slash ( / ) is used for keys!_
+
+---
+#### properties.json (for images)
+We can specify some properties for images by putting a file named _properties.json_ in the target directory. These properties are:
+- Max size of the image (maxSize)
+- Pixels per unit value (pixelsPerUnit)
+
+These values can be specified for each file or all of the files in the folder. Here is an example utilizing all of the aspects:
+```json
+{
+    //these properties are only true for this folder, not the sub-folders!
+    "defaults":{ //default values, if not specified for file these will be used
+        "properties":[
+            {
+                "key":"maxSize",
+                "numericValue": 512
+            },
+            {
+                "key":"pixelsPerUnit",
+                "numericValue": 750
+            }
+        ]
+    },
+    "properties": [
+        {
+            "fileName":"brobis" //key of the image
+            //nothing specified, thus maxSize is 512 and pixelsPerUnit is 750!
+        },
+        {
+            "fileName":"caker_gofret"
+            "properties":[
+                {
+                    "key":"maxSize",
+                    "numericValue":327
+                }
+            ]
+            //only maxSize is specified, thus maxSize is 327 and pixelsPerUnit is 750!
+        },
+        {
+            "fileName":"cannane",
+            "properties":[
+                {
+                    "key":"pixelsPerUnit",
+                    "numericValue":512
+                }
+            ]
+            //only pixelsPerUnit is specified, thus maxSize is 512 and pixelsPerUnit is 512!
+        },
+        {
+            "fileName":"citos"
+            "properties":[
+                {
+                    "key":"pixelsPerUnit",
+                    "numericValue":1099
+                },
+                {
+                    "key":"maxSize",
+                    "numericValue":1066
+                }
+            ]
+            //both values are specified, thus maxSize is 1066 and pixelsPerUnit is 1099!
+        }...
+    ]
+}
+```
+
+---
+### locales Folder
+
+---
+### locations Folder
+
+---
+### sfx Folder
+
+---
