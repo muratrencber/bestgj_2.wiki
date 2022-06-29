@@ -25,15 +25,15 @@ Each folder inside the _Games_ directory represents a mod. Even the base game is
 The mod folders consist of multiple, [pre-set directories](#directories):
 
 - [images](#images-folder)
-- locales
-- locations
-- sfx
+- [locales](#locales-folder)
+- [locations](#locations-folder)
+- [sfx](#sfx-folder)
 
 Also, the mod needs a _properties.json_ file inside the main folder. If not, the mod is not listed in the main menu!
 
 The filename _properties.json_ is not only used for mod specification, it has different functions in different folders:
-- properties.json (for main folder)
-- properties.json (for images)
+- [properties.json (for main folder)](#propertiesjson-for-main-folder)
+- [properties.json (for images)](#propertiesjson-for-images)
 
 ---
 ## Directories
