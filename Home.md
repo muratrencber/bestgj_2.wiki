@@ -94,7 +94,7 @@ These values can be specified for each file or all of the files in the folder. H
             //nothing specified, thus maxSize is 512 and pixelsPerUnit is 750!
         },
         {
-            "fileName":"caker_gofret"
+            "fileName":"caker_gofret",
             "properties":[
                 {
                     "key":"maxSize",
@@ -114,7 +114,7 @@ These values can be specified for each file or all of the files in the folder. H
             //only pixelsPerUnit is specified, thus maxSize is 512 and pixelsPerUnit is 512!
         },
         {
-            "fileName":"citos"
+            "fileName":"citos",
             "properties":[
                 {
                     "key":"pixelsPerUnit",
