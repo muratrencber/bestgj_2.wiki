@@ -8,6 +8,13 @@
         1. [properties.json (for images)](#propertiesjson-for-images)
     3. [locales Folder](#locales-folder)
     4. [locations Folder](#locations-folder)
+        1. [.loc File](#loc-file)
+        2. [Data Folders](#data-folders)
+            1. [campos.png](#campospng)
+            2. [automatas.png](#automataspng)
+            3. [students.png](#studentspng)
+            4. [looks.png](#lookspng)
+            5. [exits.png](#exitspng)
     5. [sfx Folder](#sfx-folder)
 ---
 ## Getting Started
@@ -133,11 +140,12 @@ These values can be specified for each file or all of the files in the folder. H
 
 ---
 ### locales Folder
-This folder only consists of json files with the appropriate regional names. For example, _"TR.json"_ represents Turkish and contains only key and values.
+This folder only consists of json files with the appropriate regional names. For example, _"TR.json"_ represents Turkish and contains keys and values in the _line_ array. Also has a "name" attribute for UI purposes.
 
 Sample _"TR.json"_ file:
 ```json
 {
+    "name": "Türkçe",
     "lines":[
         {
             "key":"title",
@@ -159,6 +167,24 @@ In any other config file, when referring to a string (like in dialogues, prompts
 
 ---
 ### locations Folder
+Location specifications are contained here. This folder consists of ".loc" files and their respective subfolders.
+
+For example, in the base game, "vendor.loc" file is coupled with its data folder named "vendor_data". Naming should follow this specification:
+
+<LOCATION_NAME>.loc and its folder <LOCATION_NAME>_data
+
+---
+#### .loc File
+
+---
+#### Data Folders
+Contents in these folders specify how objects are located with respect to their backgrounds specified in the ".loc" file.
+
+#### campos.png
+#### automatas.png
+#### students.png
+#### looks.png
+#### exits.png
 
 ---
 ### sfx Folder
