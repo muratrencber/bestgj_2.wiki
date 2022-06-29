@@ -45,7 +45,7 @@ Can be thought of as the metadata of the mod. Full example:
 ```json
 {
     "gameName":"title", //Name of the game, value should be the localization key!
-    "defaultLanguage":"TR" //Default language, must be one of the filenames inside the locales folder! In this case, its Turkish
+    "defaultLanguage":"TR" //Default language, must be one of the filenames inside the locales folder! In this case, it is Turkish
 }
 ```
 
@@ -140,9 +140,9 @@ These values can be specified for each file or all of the files in the folder. H
 
 ---
 ### locales Folder
-This folder only consists of json files with the appropriate regional names. For example, _"TR.json"_ represents Turkish and contains keys and values in the _line_ array. Also has a "name" attribute for UI purposes.
+This folder only consists of .lang files with the appropriate regional names. Although their extensions are .lang, they are basically .json files. For example, _"TR.lang"_ represents Turkish and contains keys and values in the _line_ array. Also has a "name" attribute for UI purposes.
 
-Sample _"TR.json"_ file:
+Sample _"TR.lang"_ file:
 ```json
 {
     "name": "Türkçe",
