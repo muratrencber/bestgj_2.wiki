@@ -37,7 +37,7 @@ The filename _properties.json_ is not only used for mod specification, it has di
 Can be thought of as the metadata of the mod. Full example:
 ```json
 {
-    "gameName":"title" //Name of the game, value should be the localization key!
+    "gameName":"title", //Name of the game, value should be the localization key!
     "defaultLanguage":"TR" //Default language, must be one of the filenames inside the locales folder! In this case, its Turkish
 }
 ```
